@@ -36,7 +36,8 @@ paid plan the tool says so and names the billing page.
 
 - `fastero_create_notebook`, then `fastero_write_notebook` with the cells: Python, markdown, and SQL cells whose
   rows become a pandas DataFrame for the cells after them (metadata `custom_type: 'sql'`, `connId` and
-  `variableName`).
+  `variableName`). With `dataframes: true` in place of `connId`, a SQL cell queries the DataFrames made by the cells
+  above it, by name, with DuckDB in the notebook's own Python.
 - `fastero_run_notebook` runs it as last saved and answers at once with a runId. `fastero_get_notebook_run`
   reports how the run went, and `fastero_read_notebook` has the outputs once it has finished.
 - `fastero_schedule_notebook` runs it on a timetable, at most once an hour, and emails a good run's last output to

@@ -104,7 +104,16 @@ Besides this README, its licence and its icon, the plugin holds two skills and t
 - `.mcp.json` names Fastero's MCP server, `https://api.fastero.com/api/v1/mcp`.
 
 The skills are text. Nothing in the plugin runs on your computer, and the only place it connects to is
-Fastero's MCP server, which you sign in to.
+Fastero's MCP server, which you sign in to. `.cursor-plugin/plugin.json` and `mcp.json` make the same
+repository a Cursor plugin, and `gemini-extension.json` a Gemini CLI extension, with the same address.
+
+### Gemini CLI
+
+```
+gemini extensions install https://github.com/fastero/fastero-mcp
+```
+
+Then start Gemini CLI, run `/mcp auth fastero` and sign in to Fastero.
 
 ### Other MCP clients
 
