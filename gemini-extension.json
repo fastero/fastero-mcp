@@ -1,6 +1,6 @@
 {
   "name": "fastero",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Build dashboards your team opens with their own login, host Streamlit apps, and run notebooks and Python on a schedule, on your own databases, through the Fastero MCP server.",
   "mcpServers": {
     "fastero": {
