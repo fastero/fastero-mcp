@@ -143,17 +143,21 @@ This repository is also a Claude Code plugin. In Claude Code:
 
 Then run `/mcp`, choose **plugin:fastero:fastero** and sign in to Fastero.
 
-Besides this README, its licence and its icon, the plugin holds two skills and the server's address:
+Besides this README, its licence and its icon, the plugin holds three skills and the server's address:
 
 - **dashboards** tells Claude how to build a dashboard in Fastero that your team opens with their own login:
   finding your data, using your team's definitions, saving charts, sharing and emailing the dashboard, and
   alerts.
 - **apps** tells Claude how to host a Streamlit app behind your team's login and run notebooks and Python
-  scripts on a schedule.
+  scripts on a schedule, and how to find out why one failed and fix it.
+- **move-to-fastero** tells Claude how to move an app from Streamlit Community Cloud or Hugging Face Spaces, a
+  script run by cron or GitHub Actions, or a Colab notebook to Fastero, one piece at a time. It leaves the old
+  place as it is, and moves passwords from your local file to Fastero's Secrets with a short Python script it
+  writes for you to run with your own key, so the values never pass through the conversation.
 - `.mcp.json` names Fastero's MCP server, `https://api.fastero.com/api/v1/mcp`.
 
-The skills are text. Nothing in the plugin runs on your computer, and the only place it connects to is
-Fastero's MCP server, which you sign in to. `.cursor-plugin/plugin.json` and `mcp.json` make the same
+The skills are text. Nothing in the plugin runs on your computer by itself (the password script is written out
+for you to read and run), and the only place it or that script connects to is Fastero's MCP server. `.cursor-plugin/plugin.json` and `mcp.json` make the same
 repository a Cursor plugin, and `gemini-extension.json` a Gemini CLI extension, with the same address.
 
 ### Gemini CLI

@@ -1,6 +1,6 @@
 ---
 name: apps
-description: Hosts Streamlit apps behind a team's login, and runs notebooks and Python scripts on Fastero's machines, now or on a schedule such as every morning at 7, so they do not depend on anyone's own computer; the organisation's Secrets reach them as environment variables. Use when someone wants to deploy, host or share a Streamlit app with their team; run a Python script, a report generator or a notebook every morning, every hour or on a cron timetable; keep an app or a job running without their laptop; or email a notebook's results on a schedule. Works through the Fastero connector.
+description: Hosts Streamlit apps behind a team's login, and runs notebooks and Python scripts on Fastero's machines, now or on a schedule such as every morning at 7, so they do not depend on anyone's own computer; the organisation's Secrets reach them as environment variables. Use when someone wants to deploy, host or share a Streamlit app with their team; run a Python script, a report generator or a notebook every morning, every hour or on a cron timetable; keep an app or a job running without their laptop; email a notebook's results on a schedule; or find out why an app, a script or a notebook failed and fix it. Works through the Fastero connector.
 ---
 
 # Streamlit apps, notebooks and scheduled Python in Fastero
@@ -52,3 +52,25 @@ paid plan the tool says so and names the billing page.
 - `fastero_run_python_project` runs an entrypoint now. `fastero_list_python_runs` follows the run, and
   `fastero_get_python_run_log` reads what it printed once it has finished.
 - `fastero_set_python_schedule` runs an entrypoint on a cron timetable, in UTC.
+
+## When something fails
+
+1. Read why, before changing anything:
+   - an app: `errorMessage` in `fastero_get_streamlit_app`, then `fastero_get_streamlit_app_logs`, whose start-up
+     output ends with pip's error when a package would not install;
+   - a script: `status` and `error` in `fastero_list_python_runs`, then `fastero_get_python_run_log`;
+   - a notebook: `fastero_get_notebook_run`, then the cell outputs in `fastero_read_notebook`.
+2. The usual causes:
+   - a package pip could not install, or a module that is not there (`ModuleNotFoundError`): fix `requirements.txt`.
+     An app applies it on its next start, which `fastero_run_streamlit_app` makes; a script on its next run;
+   - a password that is not set (`KeyError` on `os.environ` or `st.secrets`): `fastero_list_secrets` lists the names
+     that are. Set the missing one as the move-to-fastero skill's Passwords section says;
+   - a limit: a workspace without a paid plan has a day's compute and a few runs at once, and the answer says which.
+     Tell the person; do not start it again and again.
+3. Fix the files with `fastero_write_streamlit_file`, `fastero_write_python_file` or `fastero_write_notebook`, start
+   it again, and read it as in step 1.
+4. An app's program runs when someone opens it. Its first start runs the program once: wait about 70 seconds after
+   `running`, and any traceback is in the log. A later start does not, so after a fix say the server started and ask
+   the person to open the app; whatever the program raises then is in the log.
+
+Never delete an app, a project or a file to start clean without the person's yes.
