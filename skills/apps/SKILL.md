@@ -19,8 +19,8 @@ they read in place, and a Python project for a repeatable job with its own log.
    `fastero_create_secret` sets one for a project or for the whole organisation; only organisation Owners and
    Admins can.
 3. `fastero_run_streamlit_app` starts it. `fastero_get_streamlit_app` shows `running` once it is up (about 12
-   seconds, a few minutes when packages install), or `errorMessage` saying why it did not start.
-   `fastero_get_streamlit_app_logs` has the start-up output, pip's errors included.
+   seconds, a few minutes when it has packages to add), or `errorMessage` saying why it did not start.
+   `fastero_get_streamlit_app_logs` has the start-up output, with any package that could not be added.
 4. Give the person `viewerUrl`, where signed-in members of the project open it. Apps have no public link: to add
    people, `fastero_invite_to_project`, which waits until a signed-in Owner or Admin confirms it at the
    `confirmUrl` it returns.
@@ -57,11 +57,11 @@ paid plan the tool says so and names the billing page.
 
 1. Read why, before changing anything:
    - an app: `errorMessage` in `fastero_get_streamlit_app`, then `fastero_get_streamlit_app_logs`, whose start-up
-     output ends with pip's error when a package would not install;
+     output ends with the error when a package could not be added;
    - a script: `status` and `error` in `fastero_list_python_runs`, then `fastero_get_python_run_log`;
    - a notebook: `fastero_get_notebook_run`, then the cell outputs in `fastero_read_notebook`.
 2. The usual causes:
-   - a package pip could not install, or a module that is not there (`ModuleNotFoundError`): fix `requirements.txt`.
+   - a package that could not be added, or a module that is not there (`ModuleNotFoundError`): fix `requirements.txt`.
      An app applies it on its next start, which `fastero_run_streamlit_app` makes; a script on its next run;
    - a password that is not set (`KeyError` on `os.environ` or `st.secrets`): `fastero_list_secrets` lists the names
      that are. Set the missing one as the move-to-fastero skill's Passwords section says;
