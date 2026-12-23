@@ -54,4 +54,4 @@ dashboard with their own login, whether or not they use Claude.
 - `fastero_schedule_dashboard_email` emails the dashboard, with a PDF of it attached, to members of the
   organisation on a timetable, such as every Monday at 8.
 - To watch one number, `fastero_create_query` saves the SQL, then `fastero_create_alert` emails when the number
-  crosses a line.
+  crosses a line, or is unlike its own history; it can also watch a whole result for changes.

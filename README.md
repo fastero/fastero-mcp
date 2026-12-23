@@ -29,8 +29,9 @@ All of them are marked in the server as not read-only, and every one that delete
 is also marked destructive, so your MCP client can ask you first.
 
 - **Send.** Email a dashboard, with a PDF of it, on a timetable (`fastero_schedule_dashboard_email`);
-  email when a number crosses a line (`fastero_create_alert`); email a scheduled notebook's results
-  (`fastero_schedule_notebook`). These three go only to members of your workspace. A job can also call
+  email when a number crosses a line or looks unusual, or a result changes (`fastero_create_alert`); email what it
+  found about an alert that fired (`fastero_answer_alert`); email a scheduled notebook's results
+  (`fastero_schedule_notebook`). These four go only to members of your workspace. A job can also call
   a destination an admin of your workspace registered when it fails, finishes or its alert fires
   (`fastero_set_job_callback`).
 - **Publish.** Ask for a public link to a dashboard, which anyone with the link can open without signing
