@@ -1,7 +1,0 @@
-{
-  "mcpServers": {
-    "fastero": {
-      "url": "https://api.fastero.com/api/v1/mcp"
-    }
-  }
-}

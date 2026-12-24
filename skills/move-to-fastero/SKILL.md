@@ -12,14 +12,14 @@ The rules hold for every source. The sections after them map each source to Fast
 1. **Look before planning.** Read the project itself, not only what the person says: the entry file, the list of
    packages it needs, any Python version it pins, the system packages a Space lists, the workflow that schedules a
    script, and the `sdk` and `app_file` at the top of a Hugging Face Space's README. Find the names of the passwords
-   it uses in the code (`st.secrets[...]`, `os.environ[...]`, a workflow's secrets). Never open the file that holds
-   their values.
+   it uses in the code (`st.secrets`, `os.environ`, a workflow's secrets). Never open the file that holds their
+   values.
 2. **The old place is left alone.** Nothing there is stopped, changed or deleted. It stays up until the person
    says otherwise.
 3. **A plan first.** Before creating anything, say what will be made and in which project (`fastero_list_projects`),
    which passwords it needs, and what Fastero does not do for it (the gaps below). Apps, notebooks and scripts use
-   compute while they run; fastero.com/pricing has the prices. Always-on apps and bigger machines need a paid plan.
-   Wait for the person's yes.
+   compute while they run; Fastero's pricing page has the prices. Always-on apps and bigger machines need a paid
+   plan. Wait for the person's yes.
 4. **One piece at a time, the smallest first, each checked before the next:**
    - an app: `fastero_get_streamlit_app` shows `running`. On its first start, wait about 70 seconds, then read
      `fastero_get_streamlit_app_logs`: Fastero runs the program once then and writes any traceback there;
@@ -36,14 +36,14 @@ Passwords and API keys become Fastero Secrets, which scripts, notebooks and apps
 and an app also through `st.secrets`. Claude never reads the values.
 
 1. List the names the code reads, from the code itself.
-2. Ask the person to add each one on Fastero's Secrets page (app.fastero.com/secrets, **Add Secret**), under the
+2. Ask the person to add each one in Fastero (**Settings**, **Secrets**, **Add Secret**), under the
    name the code reads, for the whole organisation or for the project. Adding a Secret takes an organisation
    Owner or Admin.
 3. `fastero_list_secrets` confirms the names are there.
 
-A section of a Streamlit app's secrets becomes dotted names (`connections.db.password`), and the app reads them
-back as the same sections; every value comes back as text. If the person would rather paste a value into this
-conversation, set it with `fastero_create_secret`, saying first that it then stays in the chat history. An app
+Each value in a section of a Streamlit app's secrets becomes one Secret, named by its sections and its key joined
+by dots: `connections`, then `db`, then `password`. The app reads them back as the same sections; every value comes
+back as text. If the person would rather paste a value into this conversation, set it with `fastero_create_secret`, saying first that it then stays in the chat history. An app
 never gets a secrets file of its own: Fastero writes one from the Secrets at each start, and a file of the app's
 own would replace it.
 
@@ -51,12 +51,12 @@ own would replace it.
 
 - `fastero_create_streamlit_app` with the files. The platform runs the top-level `app.py`: when the entry file is
   another (`streamlit_app.py`, a Space's `app_file`), add an `app.py` of two lines that runs it, as Fastero's own
-  Git import does: `import runpy` and `runpy.run_path("streamlit_app.py", run_name="__main__")`.
+  Git import does: import `runpy`, then call its `run_path` with that file's name and `run_name="__main__"`.
 - A Space with `sdk: gradio`, or an app that imports dash, runs as a Gradio or Dash app at the same address.
 - `fastero_run_streamlit_app` starts it; check it as in rule 4. Give the person `viewerUrl`: signed-in members of
   the project open it there. Apps have no public link.
-- To keep the app following its repository instead, the person imports it from Git in Fastero
-  (fastero.com/docs/deploy-streamlit-from-git); a private repository can only be linked there.
+- To keep the app following its repository instead, the person imports it from Git in Fastero:
+  **New Streamlit app**, then **Git Repo**. A private repository can only be linked there.
 - Not done: the system packages a Space lists, a Docker or static Space, a GPU, and a Python version
   pin: an app made this way runs Python 3.12, and one made in the Fastero app can pick 3.12 to 3.15.
 
@@ -75,8 +75,9 @@ own would replace it.
 
 - `fastero_create_notebook`, then `fastero_write_notebook` with the `.ipynb`'s cells. Cells that add packages
   run as they do in Colab.
-- `google.colab` is not there. A file read from Google Drive: `fastero_upload_file` it (up to about 7 MB) and open
-  it at the `pathInNotebook` it returns. `userdata.get("NAME")`: a Secret, read as `os.environ["NAME"]`.
+- Colab's own `google` module is not there. A file read from Google Drive: `fastero_upload_file` it (up to about
+  7 MB) and open it at the `pathInNotebook` it returns. A password read with Colab's `userdata`: a Secret, read by
+  its name from `os.environ`.
 - `fastero_schedule_notebook` runs it on a timetable, at most once an hour.
 - A GPU runtime: notebooks can run on a GPU machine with a paid plan (`fastero_set_notebook_machine`), shared by
   every notebook of the organisation.
