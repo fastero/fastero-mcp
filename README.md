@@ -43,8 +43,10 @@ is also marked destructive, so your MCP client can ask you first.
   Streamlit apps and database connections, for everyone in the workspace and for good
   (`fastero_delete_dashboard`, `fastero_delete_report`, `fastero_delete_query`, `fastero_delete_page`,
   `fastero_delete_notebook`, `fastero_delete_file`, `fastero_delete_python_project`,
-  `fastero_delete_streamlit_app`, `fastero_delete_connection`). Deleting a connection never touches the
-  database itself. Editing replaces what was there: a dashboard, query, chart, page or definition
+  `fastero_delete_streamlit_app`, `fastero_delete_connection`). A delete waits until the person
+  the agent works for confirms it in Fastero, unless their agent made the thing within the last day.
+  Deleting a connection never touches the database itself.
+  Editing replaces what was there: a dashboard, query, chart, page or definition
   (`fastero_update_dashboard`, `fastero_update_query`, `fastero_update_report`, `fastero_update_page`,
   `fastero_save_definition`), a notebook's cells (`fastero_write_notebook`), an app's or Python
   project's files (`fastero_write_streamlit_file`, `fastero_replace_streamlit_files`,

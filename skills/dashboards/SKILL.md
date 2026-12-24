@@ -37,10 +37,10 @@ dashboard with their own login, whether or not they use Claude.
 
 - `fastero_show_chart` draws a chart in the conversation and saves nothing. Its Save button, or
   `fastero_save_chart` with the same arguments, keeps it.
-- `fastero_save_chart` saves the query, makes the chart and adds it to a dashboard in one call. `dashboard.name`
-  alone uses the project's dashboard of that name, or creates it. Put the charts that follow on the same
-  dashboard.
-- Give the person the `url` the answer returns: the page where a signed-in member opens the dashboard.
+- `fastero_save_chart` saves the query, makes the chart and adds it to a dashboard in one call. A dashboard
+  given by its name alone is the project's dashboard of that name, created if there is none. Put the charts that
+  follow on the same dashboard.
+- Give the person the dashboard's address, which the answer returns: the page where a signed-in member opens it.
 - `fastero_set_dashboard_refresh` re-runs its charts on a timer, or when the data changes (Postgres and BigQuery).
 
 ## Share it and put it on a timetable
