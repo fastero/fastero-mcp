@@ -11,9 +11,8 @@ The rules hold for every source. The sections after them map each source to Fast
 
 1. **Look before planning.** Read the project itself, not only what the person says: the entry file, the list of
    packages it needs, any Python version it pins, the system packages a Space lists, the workflow that schedules a
-   script, and the `sdk` and `app_file` at the top of a Hugging Face Space's README. Find the names of the passwords
-   it uses in the code (`st.secrets`, `os.environ`, a workflow's secrets). Never open the file that holds their
-   values.
+   script, and the `sdk` and `app_file` a Hugging Face Space sets for itself. Find the names of the passwords it uses
+   in the code (`st.secrets`, `os.environ`, a workflow's secrets). Never open the file that holds their values.
 2. **The old place is left alone.** Nothing there is stopped, changed or deleted. It stays up until the person
    says otherwise.
 3. **A plan first.** Before creating anything, say what will be made and in which project (`fastero_list_projects`),
@@ -43,9 +42,9 @@ and an app also through `st.secrets`. Claude never reads the values.
 
 Each value in a section of a Streamlit app's secrets becomes one Secret, named by its sections and its key joined
 by dots: `connections`, then `db`, then `password`. The app reads them back as the same sections; every value comes
-back as text. If the person would rather paste a value into this conversation, set it with `fastero_create_secret`, saying first that it then stays in the chat history. An app
-never gets a secrets file of its own: Fastero writes one from the Secrets at each start, and a file of the app's
-own would replace it.
+back as text. If the person would rather paste a value into this conversation, set it with `fastero_create_secret`,
+saying first that it then stays in the chat history. An app never gets a secrets file of its own: Fastero writes one
+from the Secrets at each start, and a file of the app's own would replace it.
 
 ## Streamlit Community Cloud or a Hugging Face Space → an app
 
@@ -55,8 +54,8 @@ own would replace it.
 - A Space with `sdk: gradio`, or an app that imports dash, runs as a Gradio or Dash app at the same address.
 - `fastero_run_streamlit_app` starts it; check it as in rule 4. Give the person `viewerUrl`: signed-in members of
   the project open it there. Apps have no public link.
-- To keep the app following its repository instead, the person imports it from Git in Fastero:
-  **New Streamlit app**, then **Git Repo**. A private repository can only be linked there.
+- To keep the app following its code in Git instead, the person imports it in Fastero: **New Streamlit app**, then
+  **Git Repo**. Private code can only be linked there.
 - Not done: the system packages a Space lists, a Docker or static Space, a GPU, and a Python version
   pin: an app made this way runs Python 3.12, and one made in the Fastero app can pick 3.12 to 3.15.
 
@@ -69,7 +68,7 @@ own would replace it.
   it carries over as it is; a server's own timetable may be in local time.
 - A workflow's secrets become Secrets of the same names. GitHub never shows their values, so the person adds each
   one from wherever they keep it, as under Passwords.
-- Not done: a GPU, and steps other than running Python (a deploy, a commit back to the repository).
+- Not done: a GPU, and steps other than running Python (a deploy, a commit back to GitHub).
 
 ## A Colab notebook → a notebook
 

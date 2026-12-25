@@ -85,7 +85,7 @@ When a client signs in to Fastero, you pick a workspace and approve what the ass
 
 ## This plugin
 
-Besides this README, its licence and its icon, the plugin holds three skills and the server's address:
+The plugin is three skills and the server's address:
 
 - **dashboards** tells Claude how to build a dashboard in Fastero that your team opens with their own login:
   finding your data, using your team's definitions, saving charts, sharing and emailing the dashboard, and
@@ -98,8 +98,8 @@ Besides this README, its licence and its icon, the plugin holds three skills and
   through the conversation.
 
 The skills are text, and nothing in the plugin runs on your computer. The only place it connects to is
-Fastero's MCP server, which you sign in to. The same repository also works as a Cursor plugin and a Gemini CLI
-extension.
+Fastero's MCP server, which you sign in to. Fastero's public project on GitHub also works as a Cursor plugin and a
+Gemini CLI extension.
 
 ## Security
 
