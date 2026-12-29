@@ -1,6 +1,6 @@
 ---
 name: apps
-description: Hosts Streamlit apps behind a team's login, and runs notebooks and Python scripts on Fastero's machines, now or on a schedule such as every morning at 7, so they do not depend on anyone's own computer; the organisation's Secrets reach them as environment variables. Use when someone wants to deploy, host or share a Streamlit app with their team; run a Python script, a report generator or a notebook every morning, every hour or on a cron timetable; keep an app or a job running without their laptop; email a notebook's results on a schedule; or find out why an app, a script or a notebook failed and fix it. Works through the Fastero connector.
+description: Hosts Streamlit, Gradio, Dash, Flask and FastAPI apps behind a team's login, keeps a bot running, and runs notebooks and Python scripts on Fastero's machines, now or on a schedule such as every morning at 7, so they do not depend on anyone's own computer; the organisation's Secrets reach them as environment variables. Use when someone wants to deploy, host or share a Python web app with their team; run a bot day and night; run a Python script, a report generator or a notebook every morning, every hour or on a cron timetable; keep an app or a job running without their laptop; email a notebook's results on a schedule; or find out why an app, a script or a notebook failed and fix it. Works through the Fastero connector.
 ---
 
 # Streamlit apps, notebooks and scheduled Python in Fastero
@@ -8,16 +8,19 @@ description: Hosts Streamlit apps behind a team's login, and runs notebooks and 
 All of this runs on Fastero's machines and uses compute while it runs. `fastero_list_projects` gives the
 projectId each tool takes.
 
-Pick by what people do with it: a Streamlit app for something they use in the browser, a notebook for analysis
-they read in place, and a Python project for a repeatable job with its own log.
+Pick by what people do with it: an app for something they use in the browser, or a bot that keeps running; a
+notebook for analysis they read in place; and a Python project for a repeatable job with its own log.
 
-## Host a Streamlit app
+## Host an app
 
 1. `fastero_create_streamlit_app` with all the app's files. The top-level `app.py` is what runs, and
-   `requirements.txt` lists extra packages. It is created stopped.
+   `requirements.txt` lists extra packages. It is created stopped. An `app.py` that imports gradio, dash, flask or
+   fastapi runs as that kind of app, and one that imports none of them nor streamlit, such as a bot, runs as a
+   program with no page.
 2. Passwords and API keys belong in Secrets, which the app reads as environment variables, not in its files.
    `fastero_create_secret` sets one for a project or for the whole organisation; only organisation Owners and
-   Admins can.
+   Admins can. A saved connection needs no password in the app: the person picks it with **Database** on the app's
+   toolbar in Fastero.
 3. `fastero_run_streamlit_app` starts it. `fastero_get_streamlit_app` shows `running` once it is up (about 12
    seconds, a few minutes when it has packages to add), or `errorMessage` saying why it did not start.
    `fastero_get_streamlit_app_logs` has the start-up output, with any package that could not be added.
@@ -40,7 +43,7 @@ paid plan the tool says so and names the billing page.
   above it, by name, with DuckDB in the notebook's own Python.
 - `fastero_run_notebook` runs it as last saved and answers at once with a runId. `fastero_get_notebook_run`
   reports how the run went, and `fastero_read_notebook` has the outputs once it has finished.
-- `fastero_schedule_notebook` runs it on a timetable, at most once an hour, and emails a good run's last output to
+- `fastero_schedule_notebook` runs it on a timetable, at most every 15 minutes, and emails a good run's last output to
   the members of the organisation it lists.
 - `fastero_pin_notebook_cell` makes a dashboard widget from a cell's result, which follows the notebook's latest
   run.
@@ -51,7 +54,13 @@ paid plan the tool says so and names the billing page.
   `fastero_write_python_file` writes its files.
 - `fastero_run_python_project` runs an entrypoint now. `fastero_list_python_runs` follows the run, and
   `fastero_get_python_run_log` reads what it printed once it has finished.
-- `fastero_set_python_schedule` runs an entrypoint on a cron timetable, in UTC.
+- `fastero_set_python_schedule` runs an entrypoint on a cron timetable, read in the `timezone` given, or UTC when none
+  is. With `startAfter` in place of `schedule`, it runs each time another script or a notebook finishes without an
+  error, so a script that needs another's result does not guess how long that one takes.
+- The same tool sets what happens around a run: `retries` tries a failed one again, `emails` and `slackChannel` send
+  the pictures a run saves in `outputs/`, `goodRun` says in words what a good run looks like and has each one checked
+  against them, and `monthlyLimit` pauses the script until the 1st once its runs have cost that much.
+- A scheduled run that fails, or does not start on time, is reported to the person by email and in Fastero.
 
 ## When something fails
 

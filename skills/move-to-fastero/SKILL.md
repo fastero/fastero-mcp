@@ -1,6 +1,6 @@
 ---
 name: move-to-fastero
-description: Moves a Streamlit or Gradio app, a scheduled Python script or a Colab notebook to Fastero, one piece at a time, checking each works before the next; the person adds its passwords to Fastero's Secrets, so Claude never reads them. Use when someone wants to move, migrate, port or re-host an app from Streamlit Community Cloud or Hugging Face Spaces, a script run by cron or GitHub Actions, or a Google Colab notebook, to Fastero. Works through the Fastero connector.
+description: Moves a Streamlit, Gradio, Dash, Flask or FastAPI app, a scheduled Python script or a Colab notebook to Fastero, one piece at a time, checking each works before the next; the person adds its passwords to Fastero's Secrets, so Claude never reads them. Use when someone wants to move, migrate, port or re-host an app from Streamlit Community Cloud or Hugging Face Spaces, a script run by cron or GitHub Actions, or a Google Colab notebook, to Fastero. Works through the Fastero connector.
 ---
 
 # Move an app, a script or a notebook to Fastero
@@ -51,7 +51,8 @@ from the Secrets at each start, and a file of the app's own would replace it.
 - `fastero_create_streamlit_app` with the files. The platform runs the top-level `app.py`: when the entry file is
   another (`streamlit_app.py`, a Space's `app_file`), add an `app.py` of two lines that runs it, as Fastero's own
   Git import does: import `runpy`, then call its `run_path` with that file's name and `run_name="__main__"`.
-- A Space with `sdk: gradio`, or an app that imports dash, runs as a Gradio or Dash app at the same address.
+- A Space with `sdk: gradio`, or an app that imports dash, flask or fastapi, runs as that kind of app at the same
+  address.
 - `fastero_run_streamlit_app` starts it; check it as in rule 4. Give the person `viewerUrl`: signed-in members of
   the project open it there. Apps have no public link.
 - To keep the app following its code in Git instead, the person imports it in Fastero: **New Streamlit app**, then
@@ -64,8 +65,11 @@ from the Secrets at each start, and a file of the app's own would replace it.
 - `fastero_create_python_project`, then `fastero_write_python_file` for each file, `requirements.txt` included,
   whose packages are added before each run. `fastero_ensure_python_entrypoint` makes the script runnable.
 - Run it once with `fastero_run_python_project` and check it as in rule 4 before any schedule.
-- `fastero_set_python_schedule` takes the same cron expression, in UTC: a GitHub Actions schedule is UTC too, so
-  it carries over as it is; a server's own timetable may be in local time.
+- `fastero_set_python_schedule` takes the same cron expression, read in UTC unless `timezone` names another. A GitHub
+  Actions schedule is in UTC, so it carries over as it is; a server's own timetable may be in local time, so give its
+  timezone.
+- Jobs that wait for each other become scripts that do: `startAfter` names the one to wait for, in place of a time.
+  `retries` tries a failed run again.
 - A workflow's secrets become Secrets of the same names. GitHub never shows their values, so the person adds each
   one from wherever they keep it, as under Passwords.
 - Not done: a GPU, and steps other than running Python (a deploy, a commit back to GitHub).
@@ -77,6 +81,6 @@ from the Secrets at each start, and a file of the app's own would replace it.
 - Colab's own `google` module is not there. A file read from Google Drive: `fastero_upload_file` it (up to about
   7 MB) and open it at the `pathInNotebook` it returns. A password read with Colab's `userdata`: a Secret, read by
   its name from `os.environ`.
-- `fastero_schedule_notebook` runs it on a timetable, at most once an hour.
+- `fastero_schedule_notebook` runs it on a timetable, at most every 15 minutes.
 - A GPU runtime: notebooks can run on a GPU machine with a paid plan (`fastero_set_notebook_machine`), shared by
   every notebook of the organisation.
