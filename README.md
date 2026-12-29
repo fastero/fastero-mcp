@@ -1,6 +1,6 @@
 # Fastero MCP server
 
-Query your databases and build dashboards, Streamlit apps and reports your team logs in to, from
+Query your databases and build dashboards, Python apps and reports your team logs in to, from
 Claude, GitHub Copilot, Cursor or another MCP client.
 
 Fastero is a hosted service. Its MCP server runs at `https://api.fastero.com/api/v1/mcp`, and it is
@@ -18,8 +18,8 @@ there for your team:
   dashboard your colleagues open with their own login.
 - **Share and schedule.** Invite teammates, publish a public read-only link to a dashboard, or email
   a dashboard, with a PDF attached, to people in your workspace every Monday.
-- **Ship apps and code.** Deploy a Streamlit app behind your Fastero login, and run notebooks and
-  Python projects now or on a schedule, with your secrets injected.
+- **Ship apps and code.** Deploy a Streamlit, Gradio, Dash, Flask or FastAPI app behind your Fastero login, and
+  run notebooks and Python scripts now, on a schedule, or each time another one finishes, with your secrets injected.
 - **Watch the numbers.** Get an email when a number crosses a line.
 
 ## What the tools can send, publish, delete, pay for and change access to
@@ -31,7 +31,9 @@ is also marked destructive, so your MCP client can ask you first.
 - **Send.** Email a dashboard, with a PDF of it, on a timetable (`fastero_schedule_dashboard_email`);
   email when a number crosses a line or looks unusual, or a result changes (`fastero_create_alert`); email what it
   found about an alert that fired (`fastero_answer_alert`); email a scheduled notebook's results
-  (`fastero_schedule_notebook`). These four go only to members of your workspace. A job can also call
+  (`fastero_schedule_notebook`); send the pictures a scheduled script saves by email, or to a Slack channel Fastero
+  was invited to (`fastero_set_python_schedule`). Every one of these emails goes only to members of your workspace.
+  A job can also call
   a destination an admin of your workspace registered when it fails, finishes or its alert fires
   (`fastero_set_job_callback`).
 - **Publish.** Ask for a public link to a dashboard, which anyone with the link can open without signing
@@ -66,7 +68,8 @@ is also marked destructive, so your MCP client can ask you first.
   (`fastero_invite_to_project`), or cancel the invitation (`fastero_cancel_project_invite`). Turn off a
   public link or a widget's address (`fastero_revoke_dashboard_share`, `fastero_unpublish_widget_api`).
   Add a database connection the whole workspace can query (`fastero_create_connection`), and make the
-  SSH key that lets Fastero through a bastion to it (`fastero_create_ssh_key`). Create or replace
+  SSH key that lets Fastero through a bastion to it (`fastero_create_ssh_key`) or the key it signs in
+  to Snowflake with (`fastero_create_snowflake_key`). Create or replace
   Secrets, which code run in Fastero receives (`fastero_create_secret`, `fastero_update_secret`). Switch
   schedules, triggers and automatic refreshes on or off (`fastero_set_schedule_enabled`,
   `fastero_enable_trigger`, `fastero_disable_trigger`, `fastero_set_dashboard_refresh`,
@@ -90,7 +93,7 @@ The plugin is three skills and the server's address:
 - **dashboards** tells Claude how to build a dashboard in Fastero that your team opens with their own login:
   finding your data, using your team's definitions, saving charts, sharing and emailing the dashboard, and
   alerts.
-- **apps** tells Claude how to host a Streamlit app behind your team's login and run notebooks and Python
+- **apps** tells Claude how to host a Python web app behind your team's login and run notebooks and Python
   scripts on a schedule, and how to find out why one failed and fix it.
 - **move-to-fastero** tells Claude how to move an app from Streamlit Community Cloud or Hugging Face Spaces, a
   script that runs on a timetable elsewhere, or a Colab notebook to Fastero, one piece at a time. It leaves the
