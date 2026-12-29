@@ -82,5 +82,5 @@ from the Secrets at each start, and a file of the app's own would replace it.
   7 MB) and open it at the `pathInNotebook` it returns. A password read with Colab's `userdata`: a Secret, read by
   its name from `os.environ`.
 - `fastero_schedule_notebook` runs it on a timetable, at most every 15 minutes.
-- A GPU runtime: notebooks can run on a GPU machine with a paid plan (`fastero_set_notebook_machine`), shared by
+- A GPU runtime: notebooks can run on a GPU machine, paid by the second with no plan needed (`fastero_set_notebook_machine`), shared by
   every notebook of the organisation.
